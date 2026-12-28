@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code Formatter</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;font:14px "Segoe UI",system-ui,sans-serif;color:#242424;background:#fff}
+h2{font-size:14px;font-weight:600;margin:20px 0 8px}h2:first-child{margin-top:0}
+#styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#styles input{position:absolute;opacity:0}
+.card{display:block;border:1px solid #d1d1d1;border-radius:4px;padding:6px;font-size:12px;text-align:center;cursor:pointer}
+.swatch{display:block;border:1px solid;font:12px Consolas,monospace;padding:8px 0;margin-bottom:6px}
+input:checked+.card{border-color:#185abd;box-shadow:0 0 0 1px #185abd}input:focus-visible+.card{outline:2px solid #185abd;outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+select,textarea{font:inherit;border:1px solid #8a8a8a;border-radius:4px;padding:5px 6px;background:#fff;color:inherit}
+textarea{width:100%;height:84px;font:12px Consolas,monospace;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;accent-color:#185abd}
+#detected{font-size:12px;color:#616161;text-align:right;min-height:16px}
+#preview{border:1px solid;padding:4px 6px;font-family:Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;line-height:1.2}
+#go{width:100%;margin-top:16px;padding:9px;border:0;border-radius:4px;background:#185abd;color:#fff;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+#go:hover{background:#124a9c}#go:disabled{background:#c7c7c7;color:#424242;cursor:default}#msg{margin-top:8px;font-size:13px;min-height:18px}.err{color:#b10e1c}
+</style></head><body>
+<h2>Stijl</h2><div id="styles"></div>
+<h2>Opties</h2>
+<div class="row"><label for="lang">Taal</label><select id="lang"></select></div><div id="detected"></div>
+<div class="row"><label for="numbers">Regelnummers</label><input type="checkbox" id="numbers"></div>
+<div class="row"><label for="size">Lettergrootte</label><select id="size"><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+<div class="row"><label for="quotes">Gekrulde aanhalingstekens herstellen</label><input type="checkbox" id="quotes"></div>
+<h2><label for="code">Code plakken (optioneel)</label></h2><textarea id="code" spellcheck="false" placeholder="Leeg laten om je selectie in Word te gebruiken"></textarea>
+<h2>Voorbeeld</h2><div id="preview"></div>
+<button id="go" disabled>Selectie formatteren</button><div id="msg" role="status"></div>
+<script src="taskpane.js"></script></body></html>
